@@ -66,6 +66,7 @@ describe("/api/ranking", () => {
         missas_servidas: 1,
         faltas: 0,
         substituicoes: 0,
+        substituicoes_feitas: 0,
         pontos: 100,
       },
     ]);
@@ -112,7 +113,8 @@ describe("/api/ranking", () => {
         nome: "Patrick",
         missas_servidas: 1,
         faltas: 1,
-        substituicoes: 0,
+        substituicoes: 1,
+        substituicoes_feitas: 0,
         pontos: 42,
       },
     ]);
