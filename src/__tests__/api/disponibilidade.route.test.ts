@@ -19,7 +19,7 @@ jest.mock("@/services/disponibilidade.service", () => ({
   deletarPreferencia: jest.fn(),
 }));
 
-const mockedAuth = auth as jest.MockedFunction<typeof auth>;
+const mockedAuth = auth as unknown as jest.Mock;
 const mockedGetDisponibilidade = getDisponibilidade as jest.MockedFunction<typeof getDisponibilidade>;
 const mockedCriarRestricao = criarRestricao as jest.MockedFunction<typeof criarRestricao>;
 
