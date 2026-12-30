@@ -34,7 +34,7 @@ export async function selectFrom<T = any>(
 
   if (!conditions || Object.keys(conditions).length === 0) {
     // No conditions — use a simple query per known table
-    const rows = await sql.call(null, [`SELECT ${cols} FROM ${table}`] as unknown as TemplateStringsArray);
+    const rows = await sql.query(`SELECT ${cols} FROM ${table}`);
     return rows as T[];
   }
 

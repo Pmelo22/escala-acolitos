@@ -7,14 +7,14 @@ Feito para o Angele Dei, acolitato da Paróquia Santo Antônio de Pádua, e livr
 
 - Next.js 15 com App Router
 - NextAuth com login por credenciais
-- Neon/Postgres via `@neondatabase/serverless`
+- Postgres via `postgres` (postgres.js)
 - Tailwind CSS
 - Jest para testes
 
 ## Requisitos
 
 - Node.js 22+
-- Um banco Postgres (o projeto usa Neon)
+- Um banco Postgres 17 ou mais novo
 
 Todas as variáveis estão em [`.env.example`](.env.example). As obrigatórias são `DATABASE_URL`,
 `AUTH_SECRET`, `NEXTAUTH_URL` e `CRON_SECRET`. E-mail (SMTP ou Gmail) e WhatsApp (Z-API) são opcionais.
