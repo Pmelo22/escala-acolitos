@@ -48,7 +48,8 @@ describe("/api/ranking", () => {
           teve_substituicao: false,
         },
       ])
-      .mockResolvedValueOnce([{ total_missas: 10 }]);
+      .mockResolvedValueOnce([{ total_missas: 10 }])
+      .mockResolvedValueOnce([]);
     mockedGetClient.mockReturnValue(mockSql as never);
 
     const response = await GET(new Request("http://localhost/api/ranking?periodo=ano&ano=2025") as any);
@@ -94,7 +95,8 @@ describe("/api/ranking", () => {
           teve_substituicao: true,
         },
       ])
-      .mockResolvedValueOnce([{ total_missas: 5 }]);
+      .mockResolvedValueOnce([{ total_missas: 5 }])
+      .mockResolvedValueOnce([]);
     mockedGetClient.mockReturnValue(mockSql as never);
 
     const response = await GET(new Request("http://localhost/api/ranking?periodo=ano&ano=2026") as any);
