@@ -48,10 +48,8 @@ Todas as variáveis estão em [`.env.example`](.env.example). As obrigatórias s
 
 ## Contribuindo
 
-Issues e pull requests são bem-vindos. Antes de abrir um PR, rode o lint e os testes.
-Nunca inclua dados reais de acólitos (nomes, e-mails, telefones) em código, testes, issues ou prints.
-
-Falhas de segurança: veja [SECURITY.md](SECURITY.md).
+Contribuições são bem-vindas. Leia o [guia de contribuição](CONTRIBUTING.md) antes de abrir uma issue ou PR:
+ele explica o passo a passo e o que não é aceito. Falhas de segurança: veja [SECURITY.md](SECURITY.md).
 
 ## Licença
 

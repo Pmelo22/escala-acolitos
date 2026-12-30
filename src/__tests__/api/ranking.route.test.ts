@@ -10,7 +10,7 @@ jest.mock("@/lib/supabase", () => ({
   getClient: jest.fn(),
 }));
 
-const mockedAuth = auth as jest.MockedFunction<typeof auth>;
+const mockedAuth = auth as unknown as jest.Mock;
 const mockedGetClient = getClient as jest.MockedFunction<typeof getClient>;
 
 function createMockSql() {
@@ -48,7 +48,8 @@ describe("/api/ranking", () => {
           teve_substituicao: false,
         },
       ])
-      .mockResolvedValueOnce([{ total_missas: 10 }]);
+      .mockResolvedValueOnce([{ total_missas: 10 }])
+      .mockResolvedValueOnce([]);
     mockedGetClient.mockReturnValue(mockSql as never);
 
     const response = await GET(new Request("http://localhost/api/ranking?periodo=ano&ano=2025") as any);
@@ -65,6 +66,7 @@ describe("/api/ranking", () => {
         missas_servidas: 1,
         faltas: 0,
         substituicoes: 0,
+        substituicoes_feitas: 0,
         pontos: 100,
       },
     ]);
@@ -94,7 +96,8 @@ describe("/api/ranking", () => {
           teve_substituicao: true,
         },
       ])
-      .mockResolvedValueOnce([{ total_missas: 5 }]);
+      .mockResolvedValueOnce([{ total_missas: 5 }])
+      .mockResolvedValueOnce([]);
     mockedGetClient.mockReturnValue(mockSql as never);
 
     const response = await GET(new Request("http://localhost/api/ranking?periodo=ano&ano=2026") as any);
@@ -110,7 +113,8 @@ describe("/api/ranking", () => {
         nome: "Patrick",
         missas_servidas: 1,
         faltas: 1,
-        substituicoes: 0,
+        substituicoes: 1,
+        substituicoes_feitas: 0,
         pontos: 42,
       },
     ]);

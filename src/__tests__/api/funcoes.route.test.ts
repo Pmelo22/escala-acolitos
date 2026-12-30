@@ -10,7 +10,7 @@ jest.mock("@/lib/supabase", () => ({
   getClient: jest.fn(),
 }));
 
-const mockedAuth = auth as jest.MockedFunction<typeof auth>;
+const mockedAuth = auth as unknown as jest.Mock;
 const mockedGetClient = getClient as jest.MockedFunction<typeof getClient>;
 
 function createMockSql() {

@@ -1,0 +1,17 @@
+name: Ideia ou melhoria
+description: Proponha uma funcionalidade antes de programar
+labels: [ideia]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual problema isso resolve
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+      description: Diga se precisa de dependência nova, mudança no banco ou em permissões.
+    validations:
+      required: true
